@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ashishkkumar.github.io/sitemap.xml

@@ -1,0 +1,2 @@
+3D models: Kenney (kenney.nl) Furniture Kit, Retro Urban Kit, Car Kit and Blocky Characters, released under CC0 1.0.
+Rendering: three.js (MIT). Fonts: Pixelify Sans and Instrument Sans (SIL OFL) via Google Fonts.
