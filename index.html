@@ -9,7 +9,20 @@
 if(v==='3d')localStorage.removeItem('view2d');else if(v==='2d')localStorage.setItem('view2d','1');
 var w=v==='2d'||(v!=='3d'&&(localStorage.getItem('view2d')==='1'||(navigator.connection&&navigator.connection.saveData)));
 if(!w){var c=document.createElement('canvas');if(!c.getContext('webgl2'))w=true}
-if(w)location.replace('classic.html')}catch(e){}})();
+if(w&&!/[?&]diag/.test(location.search))location.replace('classic.html')}catch(e){}})();
+</script>
+<script>
+(function(){var D=/[?&]diag/.test(location.search),S=[],E=[],t0=performance.now();
+window.__stage=function(n){S.push(Math.round(performance.now()-t0)+'ms '+n)};window.__last=function(){return S.length?S[S.length-1]:'before the 3D code ran'};
+['error','warn'].forEach(function(k){var o=console[k];console[k]=function(){try{E.push(k+': '+[].slice.call(arguments).map(String).join(' ').slice(0,300))}catch(e){}return o.apply(console,arguments)}});
+addEventListener('error',function(e){E.push('error: '+(e.message||'?')+' @'+String(e.filename||'').split('/').pop()+':'+e.lineno)});
+addEventListener('unhandledrejection',function(e){E.push('rejection: '+(e.reason&&(e.reason.message||e.reason)))});
+window.__report=function(){var r='?',mt='?',w2='no';try{var c=document.createElement('canvas'),gl=c.getContext('webgl2');if(gl){w2='yes';var x=gl.getExtension('WEBGL_debug_renderer_info');r=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);mt=gl.getParameter(gl.MAX_TEXTURE_SIZE)}}catch(e){}
+var v2='?';try{v2=localStorage.getItem('view2d')}catch(e){v2='blocked'}
+return ['UA: '+navigator.userAgent,'Screen: '+screen.width+'x'+screen.height+' dpr '+devicePixelRatio,'CPU cores: '+navigator.hardwareConcurrency+' / memory: '+(navigator.deviceMemory||'?')+' GB','WebGL2: '+w2+' | '+r+' | max texture '+mt,'saveData: '+(navigator.connection&&navigator.connection.saveData),'2D preference saved: '+v2,'Page: '+location.href,'--- stages ---'].concat(S,['--- errors ---'],E.length?E:['none']).join('\n')};
+window.__showDiag=function(){var p=document.getElementById('diagp');if(!p){p=document.createElement('div');p.id='diagp';p.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;z-index:99999;background:rgba(0,0,0,.88);color:#9f9;font:12px/1.4 monospace;padding:10px;white-space:pre-wrap';document.body.appendChild(p)}p.textContent=window.__report()+'\n\n';var b=document.createElement('button');b.textContent='Copy report';b.style.cssText='font:13px sans-serif;padding:6px 12px';b.onclick=function(){try{navigator.clipboard.writeText(window.__report());b.textContent='Copied'}catch(e){b.textContent='Select the text and copy it'}};p.appendChild(b)};
+if(D)addEventListener('load',function(){[100,5000,15000].forEach(function(t){setTimeout(window.__showDiag,t)})});
+})();
 </script>
 <title>Ashish Kumar · Solution sales architect and vibe coder</title>
 <meta name="description" content="Ashish Kumar is a solution sales architect by day and a vibe coder by night, based in Mumbai. He helps companies work out where AI belongs, and builds games and tools on the side. Explore his site as a pixel-art tower over the Bandra-Worli Sea Link.">
@@ -28,9 +41,8 @@ if(w)location.replace('classic.html')}catch(e){}})();
 <meta name="twitter:description" content="Solution sales architect by day, vibe coder by night, based in Mumbai.">
 <meta name="twitter:image" content="https://ashishkkumar.github.io/og.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Crect width='12' height='12' fill='%2312161a'/%3E%3Crect x='2' y='2' width='8' height='8' fill='%23ff7a3d'/%3E%3Crect x='2' y='2' width='8' height='2' fill='%23ffb27d'/%3E%3Crect x='2' y='8' width='8' height='2' fill='%23c8420f'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Pixelify Sans';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/pixelify-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Pixelify Sans';font-weight:700;font-style:normal;font-display:swap;src:url(fonts/pixelify-sans-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format('woff2')}</style>
 <style>
 :root{--bg:#E4E6E8;--panel:#F3F4F5;--fg:#1D2227;--muted:#555E67;--line:#B9BFC5;--accent:#C8420F;--on-accent:#fff;--sh:#9AA2A9}
 [data-mode=night]{--bg:#12161A;--panel:#1C2228;--fg:#E8ECEF;--muted:#9AA5AE;--line:#39424A;--accent:#FF7A3D;--on-accent:#12161A;--sh:#05070A}
@@ -171,7 +183,7 @@ h2{font:700 17px 'Pixelify Sans',monospace;margin:0 0 6px}
 </main>
 <noscript><style>.load{display:none}</style><p style="position:fixed;inset:auto 0 0 0;background:#fff;color:#000;padding:16px;z-index:99">This site is an interactive 3D tower and needs JavaScript. The <a href="classic.html">2D version</a> works without the tower.</p></noscript>
 <script>
-(function(){var shown=false;function fail(m){if(shown)return;var l=document.getElementById('load');if(!l||l.hidden||l.classList.contains('done'))return;shown=true;var t=document.getElementById('bootmsg');if(t)t.textContent="The tower couldn't start. "+(m?String(m).slice(0,160):'');var a=l.querySelector('a');if(a){a.style.opacity=1;a.style.animation='none'}}
+(function(){var shown=false;function fail(m){if(shown)return;var l=document.getElementById('load');if(!l||l.hidden||l.classList.contains('done'))return;shown=true;var t=document.getElementById('bootmsg');if(t)t.textContent="The tower couldn't start. "+(m?String(m).slice(0,120):'')+' (stopped at: '+(window.__last?window.__last():'?')+')';var a=l.querySelector('a');if(a){a.style.opacity=1;a.style.animation='none'}}
 window.bootFail=fail;addEventListener('error',function(e){fail(e.message||'script error')});addEventListener('unhandledrejection',function(e){fail(e.reason&&e.reason.message||e.reason)});setTimeout(function(){fail('This is taking too long.')},25000)})();
 </script>
 <script type="module" src="js/main.js" onerror="bootFail('The 3D code did not load.')"></script>
