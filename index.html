@@ -234,7 +234,7 @@ body.mv[data-uni=contact] .hot .btn[aria-current=true]::before{opacity:0}
 body.mv[data-uni=contact] .brand.glassy{--rad:16px;--tint:.4}
 body.mv[data-uni=contact] .brand.glassy small{color:#e6e6f2}
 body.mv[data-uni=contact] .tools .btn.glassy{--rad:99px;--tint:.34;font-weight:600}
-body.mv[data-uni=contact] .tools .btn.pri.glassy{background:linear-gradient(135deg,rgba(255,150,90,.85),rgba(255,90,60,.65));color:#1b0d05;text-shadow:none}
+body.mv[data-uni=contact] .tools .btn.pri.glassy{background:linear-gradient(135deg,rgb(255,176,116),rgb(255,116,76))!important;color:#1b0d05;text-shadow:none}
 body.mv[data-uni=contact] .tip.glassy{--rad:99px;--tint:.5;padding:5px 14px;font-family:'Instrument Sans',sans-serif;font-weight:600}
 body.mv[data-uni=contact] #ctoast.glassy{--rad:20px;--tint:.5}
 body.mv[data-uni=contact] #cur i.glassy{left:-20px;top:-20px;width:40px;height:40px;--rad:50%;border-radius:50%;background:rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 0 1.5px rgba(255,255,255,.5),0 6px 18px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(.5px) saturate(1.5) brightness(1.1);backdrop-filter:blur(.5px) saturate(1.5) brightness(1.1)}
@@ -304,6 +304,7 @@ h2{font:700 17px 'Pixelify Sans',monospace;margin:0 0 6px}
 .say b{font:700 19px 'Pixelify Sans',monospace;display:block;margin:2px 0 4px}
 .toast{position:absolute;left:50%;transform:translateX(-50%);top:calc(70px + env(safe-area-inset-top));z-index:7;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;background:var(--panel);color:var(--fg);border:4px solid var(--fg);box-shadow:5px 5px 0 var(--sh);padding:8px 12px;font-size:14px;max-width:calc(100% - 28px)}
 .toast[hidden]{display:none}
+.toast,.toast .btn{font-family:'Instrument Sans',system-ui,sans-serif!important;letter-spacing:0;text-transform:none}.toast{background:#14121c;color:#fff;border:2px solid #fff;flex-wrap:nowrap;white-space:nowrap;font-size:15px;font-weight:500;padding:6px 6px 6px 14px}.toast .btn{min-height:44px;font-size:15px;font-weight:600;padding:8px 12px}#toastx{min-width:44px;font-size:20px;line-height:1}@media (max-width:760px){.toast{left:12px;transform:none;top:calc(116px + env(safe-area-inset-top));max-width:calc(100% - 84px)}}@media (max-width:360px){.toast{top:calc(136px + env(safe-area-inset-top));gap:5px;padding-left:9px;font-size:14px}.toast .btn{padding:8px 7px;font-size:14px}}
 .fps{position:absolute;right:8px;bottom:8px;font:500 12px 'Pixelify Sans',monospace;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;z-index:9}
 .fps[hidden]{display:none}
 .load{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:#0b1118;color:#c3ccd3;font:500 15px 'Pixelify Sans',monospace;text-align:center;padding:20px;transition:opacity .5s}
@@ -492,7 +493,7 @@ body[data-uni=quests] .word{font:700 28px/1 'Instrument Sans',sans-serif}
 <div class="say" id="say" hidden role="dialog" aria-label="Details"></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="btn cl" type="button">CLOSE</button><img alt=""><div class="cap"></div><div class="nav"><button class="btn pv" type="button">◀ PREV</button><button class="btn nx" type="button">NEXT ▶</button></div></div>
 <div class="qz" id="qz" hidden role="dialog" aria-modal="true" aria-label="AI readiness check"><div class="qh"><span>BONUS ROUND · THE 10-QUESTION AI READINESS CHECK</span><button class="btn cl" type="button">CLOSE</button></div><div class="qs" id="qz-step"></div><div class="prog" id="qz-prog"></div><div class="qb"><div id="qz-body"></div><div id="qz-r"></div></div></div>
-<div class="toast" id="toast" hidden><span></span><a class="btn" href="classic.html">2D site</a><button class="btn" id="toastx" type="button">Dismiss</button></div>
+<div class="toast" id="toast" hidden><span></span><a class="btn" href="classic.html">2D site</a><button class="btn" id="toastx" type="button" aria-label="Dismiss">×</button></div>
 <div class="fps" id="fps" hidden>–</div>
 <div id="cur" aria-hidden="true"><i><canvas id="loupe" width="88" height="88"></canvas></i></div>
 <canvas id="trail" aria-hidden="true"></canvas>

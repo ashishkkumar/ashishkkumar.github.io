@@ -730,7 +730,7 @@ $('#bNight').addEventListener('click', toggleNight);
 let rainOn = !RM;
 
 /* ---------- quality ---------- */
-function toast(msg) { const el = $('#toast'); if (!el) return; el.querySelector('span').textContent = msg; el.hidden = false; }
+function toast(msg) { const el = $('#toast'); if (!el) return; el.querySelector('span').textContent = msg; el.hidden = false; setTimeout(() => { if (!el.contains(document.activeElement)) el.hidden = true; }, 12000); }
 function setTier(i) {
   if (window.glassLevel) setTimeout(() => { glassLevel(); glassRefresh(); }, 0);
   TI = Math.max(0, Math.min(TIERS.length - 1, i)); PPU = T().ppu; post.uniforms.uStack.value = T().stack; post.uniforms.uLegacy.value = T().legacy; resPending = true; startT = performance.now(); lowN = 0;
@@ -740,7 +740,7 @@ function qualityTick(f, t) {
   if (FIXQ || !started || document.hidden || !visible || t - startT < 5000) { lowN = 0; return; }
   lowN = f < (T().fps === 60 ? 30 : 21) ? lowN + 1 : 0; if (lowN < 3) return; lowN = 0;
   if (TI < TIERS.length - 1) setTier(TI + 1);
-  else if (!askedLite) { askedLite = true; toast('Running slowly on this device? The lighter 2D version has the same content.'); }
+  else if (!askedLite) { askedLite = true; toast('Running slowly?'); }
 }
 let rzT = 0; const onRz = () => { if (rzT) return; rzT = requestAnimationFrame(() => { rzT = 0; fitCamera(); resPending = true; }); };
 addEventListener('resize', onRz); if (window.visualViewport) visualViewport.addEventListener('resize', onRz);
